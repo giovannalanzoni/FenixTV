@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redefinir Senha - FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(40, 0, 60, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(120, 0, 200, 0.4);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    strong {
+      font-size: 20px;
+      color: #cfa9ff;
+      text-align: center;
+    }
+
+    label {
+      font-size: 13px;
+      color: #b784ff;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(20, 0, 40, 0.6);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    input::placeholder {
+      opacity: 0.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #b480ff;
+      border: 1px dashed rgba(180, 130, 255, 0.2);
+    }
+
+    .meta {
+      margin-top: auto;
+      font-size: 13px;
+      color: #b58fff;
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <strong>Redefinir Senha</strong>
+
+    <!-- AGORA O FORM ENVIA PARA O FLASK -->
+    <form method="POST" action="/esqueciasenha">
+
+      <div>
+        <label for="email">E-mail cadastrado</label>
+        <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+      </div>
+
+      <div>
+        <label for="newPassword">Nova senha</label>
+        <input id="newPassword" name="nova_senha" type="password" placeholder="••••••••" required />
+      </div>
+
+      <div>
+        <label for="confirmPassword">Confirmar nova senha</label>
+        <input id="confirmPassword" name="confirmar_senha" type="password" placeholder="••••••••" required />
+      </div>
+
+      <div class="buttons">
+        <a href="/login">
+        <button class="btn btn-primary" type="submit">Confirmar</button>
+        </a>
+        <a href="/login"><button class="btn btn-cancel" type="button">Cancelar</button></a>
+      </div>
+
+      <div class="meta">
+        <small>&copy; 2025 FenixTV</small>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

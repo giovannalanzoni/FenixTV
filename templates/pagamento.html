@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pagamento — FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(40, 0, 60, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(120, 0, 200, 0.4);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #cfa9ff;
+      font-size: 26px;
+      text-shadow: 0 0 8px rgba(170, 90, 255, 0.5);
+    }
+
+    label {
+      font-size: 13px;
+      color: #b784ff;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(20, 0, 40, 0.6);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .payment-methods {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .method {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .method:hover {
+      background: rgba(120, 0, 200, 0.25);
+      transform: scale(1.03);
+    }
+
+    .method.active {
+      background: rgba(160, 80, 255, 0.25);
+      border-color: rgba(190, 120, 255, 0.5);
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-group div {
+      flex: 1;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    a.voltar {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: #cfa9ff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+
+    a.voltar:hover {
+      opacity: 0.7;
+    }
+
+    .footer {
+      margin-top: 12px;
+      color: #b58fff;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Forma de Pagamento</h1>
+
+    <div class="payment-methods">
+      <div class="method active" id="credito" onclick="selectMethod('credito')">Cartão de Crédito</div>
+      <div class="method" id="debito" onclick="selectMethod('debito')">Cartão de Débito</div>
+      <div class="method" id="boleto" onclick="selectMethod('boleto')">Boleto</div>
+    </div>
+
+    <form id="form-pagamento" method="POST">
+
+      <div id="form-credito">
+        <label for="nome">Nome no Cartão</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex: Giovanna D. Novelo" >
+
+        <label for="numero">Número do Cartão</label>
+        <input type="text" id="numero" name="numero" placeholder="0000 0000 0000 0000" maxlength="19" >
+
+        <div class="form-group">
+          <div>
+            <label for="validade">Validade</label>
+            <input type="text" id="validade" name="validade" placeholder="MM/AA" maxlength="5" >
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" >
+          </div>
+        </div>
+
+        <label for="parcelas">Parcelas</label>
+        <select id="parcelas" name="parcelas">
+          <option>1x de R$79,90</option>
+          <option>2x de R$39,95</option>
+          <option>4x de R$19,97</option>
+        </select>
+      </div>
+
+      <div id="form-debito" style="display:none;">
+        <label for="nome-debito">Nome no Cartão</label>
+        <input type="text" id="nome-debito" name="nome-debito" placeholder="Ex: Giovanna D. Novelo" >
+
+        <label for="numero-debito">Número do Cartão</label>
+        <input type="text" id="numero-debito" name="numero-debito" placeholder="0000 0000 0000 0000" maxlength="19" >
+
+        <div class="form-group">
+          <div>
+            <label for="validade-debito">Validade</label>
+            <input type="text" id="validade-debito" name="validade-debito" placeholder="MM/AA" maxlength="5" >
+          </div>
+          <div>
+            <label for="cvv-debito">CVV</label>
+            <input type="text" id="cvv-debito" name="cvv-debito" placeholder="123" maxlength="3" >
+          </div>
+        </div>
+      </div>
+
+      <div id="form-boleto" style="display:none; text-align:center;">
+        <p>Um boleto será gerado com vencimento em 3 dias úteis.</p>
+        <p><small>Após o pagamento, seu plano será ativado automaticamente.</small></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Confirmar Pagamento</button>
+
+    </form>
+
+    <a href="/planos" class="voltar">← Voltar aos Planos</a>
+
+    <div class="footer">
+      © 2025 FenixTV • Pagamento Seguro
+    </div>
+  </div>
+
+  <script>
+  // troca o método visualmente
+  function selectMethod(method){
+    const all = ['credito','debito','boleto'];
+    all.forEach(m=>{
+      document.getElementById(m).classList.remove('active');
+      const formEl = document.getElementById(`form-${m}`);
+      if (formEl) formEl.style.display = 'none';
+    });
+    document.getElementById(method).classList.add('active');
+    document.getElementById(`form-${method}`).style.display = 'block';
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+
+    // pega o plano selecionado no localStorage
+    let plano_id = localStorage.getItem("planoSelecionado");
+
+    console.log("Plano carregado:", plano_id); // DEBUG
+
+    if (!plano_id) {
+      alert("Nenhum plano selecionado!");
+      window.location.href = "/planos";
+      return;
+    }
+
+    const form = document.getElementById("form-pagamento");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let metodo = document.querySelector(".method.active").id;
+
+      console.log("Enviando pagamento:", metodo, plano_id); // DEBUG
+
+      fetch("/pagamento", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    metodo: metodo,
+    plano_id: parseInt(plano_id)
+  })
+})
+
+      .then(res => res.json())
+      .then(data => {
+        console.log("Resposta do servidor:", data); // DEBUG
+
+        if (data.status === "ok") {
+          alert("Pagamento confirmado!");
+          localStorage.removeItem("planoSelecionado");
+          window.location.href = data.redirect;
+        } else {
+          alert("Erro: " + data.mensagem);
+        }
+      })
+      .catch(err => {
+        alert("Erro inesperado: " + err);
+      });
+    });
+  });
+</script>
+
+
+</body>
+</html>

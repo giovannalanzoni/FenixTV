@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(40, 0, 60, 0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 30px 40px;
+      box-shadow: 0 8px 30px rgba(120,0,200,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #cfa9ff;
+    }
+
+    /* 🔹 Centraliza o formulário e melhora o espaçamento */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #b784ff;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(20,0,40,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg,#7c3aed,#a020f0);
+      margin-top: 14px;
+      width: 50%;
+      max-width: 200px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    table {
+      width: 100%;
+      max-width: 800px;
+      margin-top: 24px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    button.small {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: rgba(140, 0, 220, 0.6);
+      color: white;
+    }
+
+    button.small.delete {
+      background: rgba(220, 0, 80, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Adicionar Filmes • FenixTV</h2>
+
+  <!-- 🔹 Formulário Centralizado -->
+  <div class="form-grid">
+    <div>
+      <label>Título</label>
+      <input id="titulo" type="text" placeholder="Nome do filme/série">
+    </div>
+
+    <div>
+      <label>Tipo</label>
+      <select id="tipo">
+        <option value="Filme">Filme</option>
+        <option value="Série">Série</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Ano</label>
+      <input id="ano" type="number" placeholder="2025">
+    </div>
+
+    <div>
+      <label>Categoria</label>
+      <input id="categoria" type="text" placeholder="Ação, Drama...">
+    </div>
+  </div>
+
+  <button class="btn" onclick="adicionarItem()">ADICIONAR</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Tipo</th>
+        <th>Ano</th>
+        <th>Categoria</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaItens"></tbody>
+  </table>
+</div>
+
+<script>
+  // BLOQUEIO DE ACESSO — Somente Admin
+  const isAdmin = localStorage.getItem("isAdmin"); // deverá ser setado no login real
+  if(isAdmin !== "true"){
+    alert("Acesso negado. Apenas administradores.");
+    window.location.href = "login.html";
+  }
+
+  let itens = [];
+
+  function atualizarTabela() {
+    const tbody = document.getElementById("tabelaItens");
+    tbody.innerHTML = itens.map((i, index) => `
+      <tr>
+        <td>${i.titulo}</td>
+        <td>${i.tipo}</td>
+        <td>${i.ano}</td>
+        <td>${i.categoria}</td>
+        <td>
+          <button class="small" onclick="editarItem(${index})">Editar</button>
+          <button class="small delete" onclick="removerItem(${index})">Excluir</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function adicionarItem() {
+    const titulo = document.getElementById("titulo").value;
+    const tipo = document.getElementById("tipo").value;
+    const ano = document.getElementById("ano").value;
+    const categoria = document.getElementById("categoria").value;
+
+    if(!titulo) return alert("Digite um título");
+
+    itens.push({ titulo, tipo, ano, categoria });
+    atualizarTabela();
+  }
+
+  function removerItem(index) {
+    itens.splice(index,1);
+    atualizarTabela();
+  }
+
+  function editarItem(index) {
+    const novoNome = prompt("Digite o novo título", itens[index].titulo);
+    if(novoNome) {
+      itens[index].titulo = novoNome;
+      atualizarTabela();
+    }
+  }
+</script>
+
+</body>
+</html>

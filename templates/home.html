@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FenixTV Início</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(10, 0, 30, 0.7);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #cfa9ff;
+    }
+
+    nav a {
+      color: #d8c3ff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* HERO - CARROSSEL */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+      margin-top: 70px;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 60px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      background: rgba(20, 0, 50, 0.6);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #cfa9ff;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e2d4ff;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    section {
+      padding: 40px 60px;
+    }
+
+    h2 {
+      color: #cfa9ff;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .row::-webkit-scrollbar-thumb {
+      background: #6520a8;
+      border-radius: 10px;
+    }
+
+    .card {
+      min-width: 180px;
+      height: 270px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: scale(1.07);
+    }
+
+    .destaques {
+      background: linear-gradient(rgba(10, 0, 30, 0.7), rgba(10, 0, 30, 0.9)),
+                  url('https://wallpapers.com/images/hd/movie-collage-4k-q1wlvq6b6r1hh2w8.jpg') center/cover no-repeat;
+      border-radius: 12px;
+      padding: 60px;
+      margin: 40px 60px;
+      box-shadow: 0 4px 30px rgba(124, 58, 237, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #b58fff;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 40px;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .modal {
+      width: 500px;
+      background: #1a0033;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+      color: #cfa9ff;
+    }
+
+    .modal p {
+      margin-bottom: 12px;
+      color: #e2d4ff;
+    }
+
+    .modal .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .close-modal {
+      margin-top: 10px;
+      cursor: pointer;
+      color: #b58fff;
+      text-align: right;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FenixTV</div>
+  <nav>
+    <a id="homeBtn">Início</a>
+    <a>Filmes</a>
+    <a>Séries</a>
+    <a id="listaBtn">Minha Lista</a>
+    <a href="{{ url_for('login') }}" onclick="logout()">Sair</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- CARROSSEL -->
+<section class="hero">
+  <div class="slide active" style="background-image: linear-gradient(to top, rgba(10,0,30,0.9), rgba(10,0,30,0.2)), url('https://image.tmdb.org/t/p/original/or06FN3Dka5tukK1e9sl16pB3iy.jpg');">
+    <div class="hero-content">
+      <h1>Vingadores: Ultimato</h1>
+      <p>Os heróis restantes enfrentam Thanos em uma batalha épica pelo destino do universo.</p>
+      <button class="btn">Assistir agora</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: linear-gradient(to top, rgba(10,0,30,0.9), rgba(10,0,30,0.2)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSikDgJA_6o-ZNcrA6xwbGL7pSxdofj4bWMSUDE7naOOCWfE7VOXhng0m7toxjzqZaJ2zg&usqp=CAU');">
+    <div class="hero-content">
+      <h1>O Rei Leão</h1>
+      <p>Simba embarca em uma jornada de autodescoberta e coragem para reclamar seu lugar como rei.</p>
+      <button class="btn">Assistir agora</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: linear-gradient(to top, rgba(10,0,30,0.9), rgba(10,0,30,0.2)), url('https://img.elo7.com.br/product/zoom/1D1DA26/poster-marvel-pantera-negra-lo002-tamanho-90-x-0-cm-decoracao-geek.jpg');">
+    <div class="hero-content">
+      <h1>Pantera Negra</h1>
+      <p>T'Challa retorna a Wakanda para assumir o trono e defender seu povo de novas ameaças.</p>
+      <button class="btn">Assistir agora</button>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÕES -->
+<section class="destaques">
+  <h2>Em Alta</h2>
+  <div class="row">
+    <div class="card" data-title="O Rei Leão" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSikDgJA_6o-ZNcrA6xwbGL7pSxdofj4bWMSUDE7naOOCWfE7VOXhng0m7toxjzqZaJ2zg&usqp=CAU"></div>
+    <div class="card" data-title="Interestelar" data-img="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg"></div>
+    <div class="card" data-title="Pantera Negra" data-img="https://img.elo7.com.br/product/zoom/1D1DA26/poster-marvel-pantera-negra-lo002-tamanho-90-x-0-cm-decoracao-geek.jpg"></div>
+    <div class="card" data-title="Loki" data-img="https://image.tmdb.org/t/p/w500/KoYWXbnYuS3b0GyQPkbuexlVK9.jpg"></div>
+    <div class="card" data-title="Avatar 2" data-img="https://lumiere-a.akamaihd.net/v1/images/poster-avatar-2-bra_96b8c77c.png"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Recomendados para Você</h2>
+  <div class="row">
+    <div class="card" data-title="WandaVision" data-img="https://image.tmdb.org/t/p/w500/qJxzjUjCpTPvDHldNnlbRC4OqEh.jpg"></div>
+    <div class="card" data-title="Stranger Things" data-img="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"></div>
+    <div class="card" data-title="The Witcher" data-img="https://image.tmdb.org/t/p/w500/z4A6mFOLTMZAhCSPRyrtzG0SPbd.jpg"></div>
+    <div class="card" data-title="Top Gun: Maverick" data-img="https://i5.walmartimages.com/seo/Posters-Top-Gun-Maverick-Glossy-Movie-Tom-Cruise-Jennifer-Connelly-Wall-Art-36-x-24_bbb92289-b359-423e-a8fe-6142b188f677.4da7e4af2871002298f4804afb44b955.jpeg"></div>
+    <div class="card" data-title="Avatar 2" data-img="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Recomendados para Toda a Família</h2>
+  <div class="row">
+    <div class="card" data-title="Toy Story 4" data-img="https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg"></div>
+    <div class="card" data-title="Os Incríveis 2" data-img="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"></div>
+    <div class="card" data-title="Procurando Nemo" data-img="https://uauposters.com.br/media/catalog/product/2/2/225320140608-uau-posters-filmes-infantis-animacao-procurando-nemo-finding-nemo--3.jpg"></div>
+    <div class="card" data-title="Moana" data-img="https://m.media-amazon.com/images/I/A1JOaV3B6fL._AC_SL1500_.jpg"></div>
+    <div class="card" data-title="Frozen II" data-img="https://uauposters.com.br/media/catalog/product/2/0/201906131154-uau-posters-filmes-frozen-2.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Aventura</h2>
+  <div class="row">
+    <div class="card" data-title="Jumanji: Próxima Fase" data-img="https://br.web.img2.acsta.net/r_1280_720/medias/nmedia/18/96/54/75/20474449.jpg"></div>
+    <div class="card" data-title="Guardiões da Galáxia" data-img="https://acdn-us.mitiendanube.com/stores/593/401/products/c0366-poster-guardians-of-the-galaxy-2-011-5bbcdf91bf9e41e9d415099293165406-1024-1024.jpg"></div>
+    <div class="card" data-title="Homem-Aranha: Sem Volta para Casa" data-img="https://www.sonypictures.com.br/sites/brazil/files/2022-03/KEY%20ART_SPIDER%20NO%20WAY%20HOME.JPG"></div>
+    <div class="card" data-title="Vingadores: Guerra Infinita" data-img="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"></div>
+    <div class="card" data-title="Jurassic World: Reino Ameaçado" data-img="https://br.web.img3.acsta.net/pictures/18/04/18/17/25/4723738.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Comédia</h2>
+  <div class="row">
+    <div class="card" data-title="Homem-Formiga e a Vespa: Quantumania" data-img="https://image.tmdb.org/t/p/w500/yYrvN5WFeGYjJnRzhY0QXuo4Isw.jpg"></div>
+    <div class="card" data-title="Deadpool" data-img="https://img.elo7.com.br/product/zoom/1E3BBAE/big-poster-do-filme-deadpool-tamanho-90x-0-cm-loot-op-007-marvel.jpg"></div>
+    <div class="card" data-title="Free Guy" data-img="https://br.web.img3.acsta.net/r_1280_720/pictures/21/06/10/20/47/1652456.jpg"></div>
+    <div class="card" data-title="As Branquelas" data-img="https://image.tmdb.org/t/p/w500/5P8SmMzSNYikXpxil6BYzJ16611.jpg"></div>
+    <div class="card" data-title="Sing 2" data-img="https://m.media-amazon.com/images/I/71XikSlhZmL._AC_SL1500_.jpg"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  &copy; 2025 FenixTV — Todos os direitos reservados
+</footer>
+
+<!-- MODAL INFORMAÇÕES -->
+<div class="modal-bg" id="movieModal">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalSinopse"></p>
+    <p id="modalElenco"></p>
+    <p id="modalDuracao"></p>
+
+    <div class="btns">
+      <button class="btn" id="addListaBtn">Adicionar à Minha Lista</button>
+      <button class="btn">Assistir</button>
+    </div>
+
+    <div class="close-modal" onclick="closeModal()">Fechar</div>
+  </div>
+</div>
+
+<!-- MODAL MINHA LISTA -->
+<div class="modal-bg" id="listaModal">
+  <div class="modal">
+    <h3>Minha Lista</h3>
+    <div id="listaConteudo"></div>
+
+    <div class="close-modal" onclick="closeLista()">Fechar</div>
+  </div>
+</div>
+
+<script>
+  function logout() {
+    localStorage.removeItem("isAdmin");
+    alert("Sessão encerrada.");
+  }
+
+  // Carrossel
+  const slides = document.querySelectorAll('.slide');
+  let index = 0;
+  function showNextSlide() {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }
+  setInterval(showNextSlide, 3000);
+
+
+  /* ==========================================
+     APLICAR IMAGENS AOS CARDS (CORREÇÃO)
+  ========================================== */
+  document.querySelectorAll(".card").forEach(card => {
+    const img = card.dataset.img;
+    if (img) {
+      card.style.backgroundImage = `url('${img}')`;
+    }
+  });
+
+
+  /* BANCO DE DADOS SIMPLES */
+  const infoFilmes = {
+    "O Rei Leão": {
+      sinopse: "Um jovem leão precisa assumir seu destino como rei.",
+      elenco: "Matthew Broderick, James Earl Jones.",
+      duracao: "1h 58min"
+    },
+    "Interestelar": {
+      sinopse: "Um grupo viaja através de um buraco de minhoca em busca de um novo lar para a humanidade.",
+      elenco: "Matthew McConaughey, Anne Hathaway.",
+      duracao: "2h 49min"
+    },
+    "Pantera Negra": {
+      sinopse: "T'Challa retorna a Wakanda para assumir o trono e enfrentar novos inimigos.",
+      elenco: "Chadwick Boseman, Michael B. Jordan.",
+      duracao: "2h 14min"
+    },
+    "Loki": {
+      sinopse: "O deus da trapaça enfrenta consequências após roubar o Tesseract.",
+      elenco: "Tom Hiddleston, Owen Wilson.",
+      duracao: "50min por episódio"
+    },
+    "Avatar 2": {
+      sinopse: "Jake Sully e Neytiri lutam pela sobrevivência em Pandora.",
+      elenco: "Sam Worthington, Zoe Saldana.",
+      duracao: "3h 12min"
+    }
+  };
+
+
+  /* MODAL DE FILMES */
+  const movieModal = document.getElementById("movieModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSinopse = document.getElementById("modalSinopse");
+  const modalElenco = document.getElementById("modalElenco");
+  const modalDuracao = document.getElementById("modalDuracao");
+  const addListaBtn = document.getElementById("addListaBtn");
+
+  let filmeAtual = null;
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const title = card.dataset.title;
+      filmeAtual = { title, img: card.dataset.img };
+
+      modalTitle.textContent = title;
+      modalSinopse.textContent = "Sinopse: " + (infoFilmes[title]?.sinopse || "Informação não disponível.");
+      modalElenco.textContent = "Elenco: " + (infoFilmes[title]?.elenco || "Informação não disponível.");
+      modalDuracao.textContent = "Duração: " + (infoFilmes[title]?.duracao || "—");
+
+      movieModal.style.display = "flex";
+    });
+  });
+
+  function closeModal() {
+    movieModal.style.display = "none";
+  }
+
+
+  /* MINHA LISTA */
+  let minhaLista = JSON.parse(localStorage.getItem("minhaLista")) || [];
+
+  addListaBtn.addEventListener("click", () => {
+    if (!minhaLista.some(f => f.title === filmeAtual.title)) {
+      minhaLista.push(filmeAtual);
+      localStorage.setItem("minhaLista", JSON.stringify(minhaLista));
+      alert("Adicionado à sua lista!");
+    } else {
+      alert("Este item já está na sua lista.");
+    }
+  });
+
+
+  /* MODAL LISTA */
+  const listaModal = document.getElementById("listaModal");
+  const listaConteudo = document.getElementById("listaConteudo");
+  const listaBtn = document.getElementById("listaBtn");
+
+  listaBtn.addEventListener("click", () => {
+    listaConteudo.innerHTML = "";
+
+    if (minhaLista.length === 0) {
+      listaConteudo.innerHTML = "<p>Nenhum item adicionado ainda.</p>";
+    } else {
+      minhaLista.forEach(filme => {
+        listaConteudo.innerHTML += `
+          <div style='display:flex;align-items:center;margin-bottom:10px;gap:10px;'>
+            <img src="${filme.img}" style="width:60px;height:90px;border-radius:6px;">
+            <span>${filme.title}</span>
+          </div>
+        `;
+      });
+    }
+
+    listaModal.style.display = "flex";
+  });
+
+  function closeLista() {
+    listaModal.style.display = "none";
+  }
+</script>
+
+</body>
+</html>

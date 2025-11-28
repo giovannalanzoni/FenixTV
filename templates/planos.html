@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planos — FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #cfa9ff;
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px rgba(170, 90, 255, 0.5);
+    }
+
+    .plans-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      max-width: 1000px;
+    }
+
+    .plan-card {
+      background: rgba(40, 0, 60, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(120, 0, 200, 0.4);
+      padding: 28px;
+      flex: 1;
+      min-width: 270px;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .plan-card:hover { transform: translateY(-6px); box-shadow: 0 10px 40px rgba(160, 82, 255, 0.6); }
+
+    .plan-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #d6b5ff;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #a86cff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    ul { list-style: none; color: #d9c2ff; margin-bottom: 24px; }
+    li { font-size: 15px; margin-bottom: 8px; text-align: center; }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    .footer {
+      margin-top: 40px;
+      color: #b58fff;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    a.voltar {
+      display: inline-block;
+      margin-top: 20px;
+      color: #cfa9ff;
+      font-size: 15px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a.voltar:hover { opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <h1>Escolha seu Plano FenixTV</h1>
+
+  <div class="plans-container">
+
+    {% for plano in planos %}
+    <div class="plan-card">
+      <div>
+        <div class="plan-title">{{ plano.nome }}</div>
+        <div class="price">R$ {{ plano.preco }}/mês</div>
+        <ul>
+          <li>✔ Qualidade: {{ plano.qualidade }}</li>
+          <li>✔ {{ plano.horas_live }}</li>
+          <li>✔ Chat: {{ plano.chat }}</li>
+          <li>✔ Monetização: {{ plano.monetizacao }}</li>
+        </ul>
+      </div>
+
+      <!-- IMPORTANTE → Aqui foi corrigido -->
+      <button class="btn btn-primary" onclick="selectPlan('{{ plano.id }}')">
+        Assinar
+      </button>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <a href="index.html" class="voltar">← Voltar para Início</a>
+
+  <div class="footer">
+    © 2025 FenixTV • Todos os direitos reservados
+  </div>
+
+  <script>
+    function selectPlan(id) {
+      localStorage.setItem("planoSelecionado", id);
+      window.location.href = "/pagamento";
+    }
+  </script>
+
+</body>
+</html>

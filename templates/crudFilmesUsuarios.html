@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(40, 0, 60, 0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 8px 30px rgba(120,0,200,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #cfa9ff;
+    }
+
+    .sections {
+      display: flex;
+      gap: 30px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(60, 0, 90, 0.4);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(150,0,255,0.2);
+    }
+
+    h3 {
+      text-align: center;
+      color: #d5b4ff;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg,#7c3aed,#a020f0);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #fff;
+      transition: 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #b58fff;
+      opacity: 0.8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Painel de Administração</h2>
+
+  <div class="sections">
+    <div class="section">
+      <h3>Gerenciar Filmes</h3>
+      <button class="btn" onclick="abrirCRUD()">Novo Filme</button>
+      <button class="btn" onclick="abrirCRUD()">Consultar Filme</button>
+      <button class="btn" onclick="abrirCRUD()">Atualizar Filme</button>
+      <button class="btn" onclick="abrirCRUD()">Deletar Filme</button>
+    </div>
+
+    <div class="section">
+      <h3>Gerenciar Usuários</h3>
+      <button class="btn" onclick="abrirUsuarios()">Novo Usuário</button>
+      <button class="btn" onclick="abrirUsuarios()">Consultar Usuário</button>
+      <button class="btn" onclick="abrirUsuarios()">Atualizar Usuário</button>
+      <button class="btn" onclick="abrirUsuarios()">Deletar Usuário</button>
+    </div>
+  </div>
+
+  <div class="meta">
+    <small>&copy; 2025 FenixTV — Administração</small>
+  </div>
+</div>
+
+<script>
+
+
+  function abrirCRUD(){
+    window.location.href = "add_filmes.html";
+  }
+
+  function abrirUsuarios(){
+    window.location.href = "add_usuarios.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adicionar Usuário — FenixTV</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(40, 0, 60, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(120, 0, 200, 0.4);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    strong {
+      font-size: 20px;
+      color: #cfa9ff;
+      text-align: center;
+    }
+
+    label {
+      font-size: 13px;
+      color: #b784ff;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(20, 0, 40, 0.6);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    input::placeholder {
+      opacity: 0.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #d1aaff;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #b480ff;
+      border: 1px dashed rgba(180, 130, 255, 0.2);
+    }
+
+    .meta {
+      margin-top: auto;
+      font-size: 13px;
+      color: #b58fff;
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <strong>Cadastrar Novo Usuário</strong>
+
+    <form id="registerForm" onsubmit="return handleRegister(event)">
+      <div>
+        <label for="id">ID do Usuário</label>
+        <input id="id" name="id" type="text" placeholder="Ex: 001" required />
+      </div>
+
+      <div>
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" type="text" placeholder="Ex: Ana Silva" required />
+      </div>
+
+      <div>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+      </div>
+
+      <div>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="••••••••" required />
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" type="submit">Cadastrar</button>
+        <a href="login.html">
+          <button class="btn btn-ghost" type="button">Login</button>
+        </a>
+        <button class="btn btn-cancel" type="button" id="btn-cancel">Cancelar</button>
+      </div>
+
+      <div class="meta">
+        <small>&copy; 2025 FenixTV</small>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function showToast(msg){ alert(msg); }
+
+    function handleRegister(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      showToast(`Usuário ${nome} (${email}) cadastrado com sucesso!`);
+    }
+
+    document.getElementById('btn-cancel').addEventListener('click', ()=>{
+      document.getElementById('registerForm').reset();
+      showToast('Cadastro cancelado');
+    });
+  </script>
+</body>
+</html>

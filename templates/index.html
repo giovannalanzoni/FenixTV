@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FenixTV Início</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(10, 0, 30, 0.7);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #cfa9ff;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #d8c3ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.1);
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .search-box input {
+      background: none;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 14px;
+      width: 160px;
+    }
+
+    .search-box input::placeholder {
+      color: #d8c3ff;
+    }
+
+    section {
+      padding: 40px 60px;
+      margin-top: 80px;
+    }
+
+    h2 {
+      color: #cfa9ff;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+    }
+
+    .row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .row::-webkit-scrollbar-thumb {
+      background: #6520a8;
+      border-radius: 10px;
+    }
+
+    .card {
+      min-width: 180px;
+      height: 270px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .card:hover {
+      transform: scale(1.07);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #b58fff;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 40px;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .modal {
+      width: 500px;
+      background: #1a0033;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+      color: #cfa9ff;
+    }
+
+    .modal p {
+      margin-bottom: 12px;
+      color: #e2d4ff;
+    }
+
+    .modal .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .close-modal {
+      margin-top: 10px;
+      cursor: pointer;
+      color: #b58fff;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FenixTV</div>
+
+  <nav>
+
+    <!-- CAMPO DE PESQUISA -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Pesquisar...">
+    </div>
+  
+    <!-- BOTÃO ENTRAR -->
+    <a href="/login" onclick="logout()">Entrar</a>
+  
+  </nav>
+  
+</header>
+
+<main>
+
+<!-- REMOVIDO O HERO -->
+
+<!-- SEÇÕES (acrescentei +1 card em cada fileira) -->
+<section>
+  <h2>Em Alta</h2>
+  <div class="row">
+    <div class="card" data-title="O Rei Leão" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSikDgJA_6o-ZNcrA6xwbGL7pSxdofj4bWMSUDE7naOOCWfE7VOXhng0m7toxjzqZaJ2zg&usqp=CAU"></div>
+    <div class="card" data-title="Interestelar" data-img="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg"></div>
+    <div class="card" data-title="Pantera Negra" data-img="https://img.elo7.com.br/product/zoom/1D1DA26/poster-marvel-pantera-negra-lo002-tamanho-90-x-0-cm-decoracao-geek.jpg"></div>
+    <div class="card" data-title="Loki" data-img="https://image.tmdb.org/t/p/w500/KoYWXbnYuS3b0GyQPkbuexlVK9.jpg"></div>
+    <div class="card" data-title="Avatar 2" data-img="https://lumiere-a.akamaihd.net/v1/images/poster-avatar-2-bra_96b8c77c.png"></div>
+    <div class="card" data-title="Frozen II" data-img="https://uauposters.com.br/media/catalog/product/2/0/201906131154-uau-posters-filmes-frozen-2.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Recomendados para Você</h2>
+  <div class="row">
+    <div class="card" data-title="WandaVision" data-img="https://image.tmdb.org/t/p/w500/qJxzjUjCpTPvDHldNnlbRC4OqEh.jpg"></div>
+    <div class="card" data-title="Stranger Things" data-img="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"></div>
+    <div class="card" data-title="The Witcher" data-img="https://image.tmdb.org/t/p/w500/z4A6mFOLTMZAhCSPRyrtzG0SPbd.jpg"></div>
+    <div class="card" data-title="Top Gun: Maverick" data-img="https://i5.walmartimages.com/seo/Posters-Top-Gun-Maverick-Glossy-Movie-Tom-Cruise-Jennifer-Connelly-Wall-Art-36-x-24_bbb92289-b359-423e-a8fe-6142b188f677.4da7e4af2871002298f4804afb44b955.jpeg"></div>
+    <div class="card" data-title="Avatar 2" data-img="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"></div>
+    <div class="card" data-title="Pantera Negra" data-img="https://img.elo7.com.br/product/zoom/1D1DA26/poster-marvel-pantera-negra-lo002-tamanho-90-x-0-cm-decoracao-geek.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Recomendados para Toda a Família</h2>
+  <div class="row">
+    <div class="card" data-title="Toy Story 4" data-img="https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg"></div>
+    <div class="card" data-title="Os Incríveis 2" data-img="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"></div>
+    <div class="card" data-title="Procurando Nemo" data-img="https://uauposters.com.br/media/catalog/product/2/2/225320140608-uau-posters-filmes-infantis-animacao-procurando-nemo-finding-nemo--3.jpg"></div>
+    <div class="card" data-title="Moana" data-img="https://m.media-amazon.com/images/I/A1JOaV3B6fL._AC_SL1500_.jpg"></div>
+    <div class="card" data-title="Frozen II" data-img="https://uauposters.com.br/media/catalog/product/2/0/201906131154-uau-posters-filmes-frozen-2.jpg"></div>
+    <div class="card" data-title="O Rei Leão" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSikDgJA_6o-ZNcrA6xwbGL7pSxdofj4bWMSUDE7naOOCWfE7VOXhng0m7toxjzqZaJ2zg&usqp=CAU"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Aventura</h2>
+  <div class="row">
+    <div class="card" data-title="Jumanji: Próxima Fase" data-img="https://br.web.img2.acsta.net/r_1280_720/medias/nmedia/18/96/54/75/20474449.jpg"></div>
+    <div class="card" data-title="Guardiões da Galáxia" data-img="https://acdn-us.mitiendanube.com/stores/593/401/products/c0366-poster-guardians-of-the-galaxy-2-011-5bbcdf91bf9e41e9d415099293165406-1024-1024.jpg"></div>
+    <div class="card" data-title="Homem-Aranha: Sem Volta para Casa" data-img="https://www.sonypictures.com.br/sites/brazil/files/2022-03/KEY%20ART_SPIDER%20NO%20WAY%20HOME.JPG"></div>
+    <div class="card" data-title="Vingadores: Guerra Infinita" data-img="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"></div>
+    <div class="card" data-title="Jurassic World: Reino Ameaçado" data-img="https://br.web.img3.acsta.net/pictures/18/04/18/17/25/4723738.jpg"></div>
+    <div class="card" data-title="Pantera Negra" data-img="https://img.elo7.com.br/product/zoom/1D1DA26/poster-marvel-pantera-negra-lo002-tamanho-90-x-0-cm-decoracao-geek.jpg"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Comédia</h2>
+  <div class="row">
+    <div class="card" data-title="Homem-Formiga e a Vespa: Quantumania" data-img="https://image.tmdb.org/t/p/w500/yYrvN5WFeGYjJnRzhY0QXuo4Isw.jpg"></div>
+    <div class="card" data-title="Deadpool" data-img="https://img.elo7.com.br/product/zoom/1E3BBAE/big-poster-do-filme-deadpool-tamanho-90x-0-cm-loot-op-007-marvel.jpg"></div>
+    <div class="card" data-title="Free Guy" data-img="https://br.web.img3.acsta.net/r_1280_720/pictures/21/06/10/20/47/1652456.jpg"></div>
+    <div class="card" data-title="As Branquelas" data-img="https://image.tmdb.org/t/p/w500/5P8SmMzSNYikXpxil6BYzJ16611.jpg"></div>
+    <div class="card" data-title="Sing 2" data-img="https://m.media-amazon.com/images/I/71XikSlhZmL._AC_SL1500_.jpg"></div>
+    <div class="card" data-title="Top Gun: Maverick" data-img="https://i5.walmartimages.com/seo/Posters-Top-Gun-Maverick-Glossy-Movie-Tom-Cruise-Jennifer-Connelly-Wall-Art-36-x-24_bbb92289-b359-423e-a8fe-6142b188f677.4da7e4af2871002298f4804afb44b955.jpeg"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2025 FenixTV — Todos os direitos reservados
+</footer>
+
+
+
+<!-- MODAL DE INFORMAÇÕES -->
+<div class="modal-bg" id="movieModal">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalSinopse"></p>
+    <p id="modalElenco"></p>
+    <p id="modalDuracao"></p>
+
+    <div class="btns">
+      <button class="btn" id="addListaBtn"></button>
+      <button class="btn">Assistir</button>
+    </div>
+
+    <div class="close-modal" onclick="closeModal()">Fechar</div>
+  </div>
+</div>
+
+
+<!-- MODAL MINHA LISTA -->
+<div class="modal-bg" id="listaModal">
+  <div class="modal">
+    <h3>Minha Lista</h3>
+    <div id="listaConteudo"></div>
+    <div class="close-modal" onclick="closeLista()">Fechar</div>
+  </div>
+</div>
+
+
+<script>
+
+  function logout() {
+    localStorage.removeItem("isAdmin");
+  }
+
+  /* APLICAR BACKGROUND DOS CARDS */
+  document.querySelectorAll(".card").forEach(card => {
+    const img = card.dataset.img;
+    if (img) card.style.backgroundImage = `url('${img}')`;
+  });
+
+  /* BANCO DE DADOS (RESUMEI MESMO PADRÃO) */
+  const infoFilmes = {
+    "O Rei Leão": { sinopse: "Um jovem leão precisa assumir seu destino como rei.", elenco: "Matthew Broderick, James Earl Jones.", duracao: "1h 58min" },
+    "Interestelar": { sinopse: "Um grupo viaja através de um buraco de minhoca.", elenco: "Matthew McConaughey, Anne Hathaway.", duracao: "2h 49min" },
+    "Pantera Negra": { sinopse: "T'Challa retorna a Wakanda.", elenco: "Chadwick Boseman, Michael B. Jordan.", duracao: "2h 14min" }
+  };
+
+
+  /* ==============================
+     MODAL DE FILMES
+  ============================== */
+  const movieModal = document.getElementById("movieModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSinopse = document.getElementById("modalSinopse");
+  const modalElenco = document.getElementById("modalElenco");
+  const modalDuracao = document.getElementById("modalDuracao");
+  let filmeAtual = null;
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const title = card.dataset.title;
+      filmeAtual = { title, img: card.dataset.img };
+
+      modalTitle.textContent = title;
+      modalSinopse.textContent = "Sinopse: " + (infoFilmes[title]?.sinopse || "—");
+      modalElenco.textContent = "Elenco: " + (infoFilmes[title]?.elenco || "—");
+      modalDuracao.textContent = "Duração: " + (infoFilmes[title]?.duracao || "—");
+
+      movieModal.style.display = "flex";
+    });
+  });
+
+  function closeModal() {
+    movieModal.style.display = "none";
+  }
+
+
+  /* ==============================
+     MINHA LISTA
+  ============================== */
+  let minhaLista = JSON.parse(localStorage.getItem("minhaLista")) || [];
+  const addListaBtn = document.getElementById("addListaBtn");
+
+  addListaBtn.addEventListener("click", () => {
+    if (!minhaLista.some(f => f.title === filmeAtual.title)) {
+      minhaLista.push(filmeAtual);
+      localStorage.setItem("minhaLista", JSON.stringify(minhaLista));
+      alert("Adicionado à lista!");
+    }
+  });
+
+  const listaBtn = document.getElementById("listaBtn");
+  const listaModal = document.getElementById("listaModal");
+  const listaConteudo = document.getElementById("listaConteudo");
+
+  if (listaBtn) {
+    listaBtn.addEventListener("click", () => {
+      listaConteudo.innerHTML = "";
+
+      if (minhaLista.length === 0) {
+        listaConteudo.innerHTML = "<p>Nada foi adicionado ainda.</p>";
+      } else {
+        minhaLista.forEach(filme => {
+          listaConteudo.innerHTML += `
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <img src="${filme.img}" style="width:60px;height:90px;border-radius:6px;">
+              <span>${filme.title}</span>
+            </div>
+          `;
+        });
+      }
+
+      listaModal.style.display = "flex";
+    });
+  }
+
+  function closeLista() {
+    listaModal.style.display = "none";
+  }
+
+
+  /* ==============================
+        PESQUISA FUNCIONAL (AJUSTADA)
+  ============================== */
+
+  const searchInput = document.getElementById("searchInput");
+  const todasAsSecoes = document.querySelectorAll("section");
+
+  searchInput.addEventListener("input", () => {
+    const termo = searchInput.value.toLowerCase().trim();
+
+    if (termo === "") {
+      todasAsSecoes.forEach(sec => {
+        sec.style.display = "block";
+        sec.querySelectorAll(".card").forEach(c => c.style.display = "block");
+      });
+      return;
+    }
+
+    todasAsSecoes.forEach(sec => {
+      let algumMatch = false;
+
+      sec.querySelectorAll(".card").forEach(c => {
+        const titulo = c.dataset.title.toLowerCase();
+
+        if (titulo.includes(termo)) {
+          c.style.display = "block";
+          algumMatch = true;
+        } else {
+          c.style.display = "none";
+        }
+      });
+
+      sec.style.display = algumMatch ? "block" : "none";
+    });
+  });
+
+</script>
+
+</body>
+</html>

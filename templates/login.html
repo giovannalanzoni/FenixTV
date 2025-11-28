@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login FenixTV</title>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a0015 0%, #1a0033 100%);
+      color: #f0e6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(40, 0, 60, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(120, 0, 200, 0.4);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    strong {
+      font-size: 20px;
+      color: #cfa9ff;
+      text-align: center;
+    }
+
+    label {
+      font-size: 13px;
+      color: #b784ff;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(20, 0, 40, 0.6);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    input::placeholder {
+      opacity: 0.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #a020f0);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(162, 82, 255, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #d1aaff;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #b480ff;
+      border: 1px dashed rgba(180, 130, 255, 0.2);
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .google-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(90, 0, 150, 0.2);
+      color: #fff;
+      cursor: pointer;
+      justify-content: center;
+      transition: 0.2s ease;
+      width: 80%;
+      max-width: 250px;
+    }
+
+    .google-btn:hover {
+      background: rgba(120, 0, 200, 0.3);
+    }
+
+    .google-btn img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .meta {
+      margin-top: auto;
+      font-size: 13px;
+      color: #b58fff;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .forgot {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .forgot a {
+      font-size: 13px;
+      color: #d1aaff;
+      opacity: 0.9;
+      text-decoration: none;
+    }
+    .forgot a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <strong>Entrar na conta FenixTV</strong>
+
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <div>
+        <label for="email">E-mail ou usuário</label>
+        <input id="email" name="email" type="text" placeholder="seu@exemplo.com" required />
+      </div>
+
+      <div>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" placeholder="••••••••" required />
+      </div>
+
+      <div class="forgot">
+        <a href="/esqueciasenha">Esqueci a senha</a>
+      </div>
+
+   <div class="buttons">
+    <a href="/index">
+    <button class="btn btn-primary" type="submit">Logar</button>
+</a>
+    <a href="/cadastro">
+        <button class="btn btn-ghost" type="button" id="btn-register">Cadastrar</button>
+    </a>
+    <a href="/">
+    <button class="btn btn-cancel" type="button" id="btn-cancel">Cancelar</button>  
+    </a>
+</div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:14px 0;">
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#6520a8,transparent)"></div>
+        <small>ou</small>
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#6520a8,transparent)"></div>
+      </div>
+
+      <div class="google-container">
+        <button type="button" class="google-btn" id="googleCustom">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
+          <span>Entrar com Google</span>
+        </button>
+      </div>
+
+      <div class="meta">
+        <small>Protegido por Google Authorization</small><br>
+        <small>&copy; 2025 StreamFlow</small>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  function showToast(msg){
+    alert(msg);
+  }
+
+  async function handleLogin(e){
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    try {
+      const response = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, senha: password })
+        
+      });
+
+      const data = await response.json();
+
+      if (data.status === "ok") {
+        window.location.href = data.redirect;
+      } else {
+        showToast(data.mensagem);
+      }
+
+    } catch (error) {
+      showToast("Erro ao conectar ao servidor.");
+    }
+  }
+
+  document.getElementById('btn-cancel').addEventListener('click', ()=>{
+    document.getElementById('loginForm').reset();
+    showToast('Formulário cancelado');
+  });
+</script>
+
+  
+  
+</body>
+</html>
